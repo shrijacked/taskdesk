@@ -9042,6 +9042,19 @@ export function App() {
           <SystemLine dev quiet sys={sys} hosts={sidebarHosts(hosts, macPage)} fixing={fixing} onFix={fixSystem} server={server} hub={hubName} />
         )}
         <StarPrompt />
+        {me?.cloudUrl && (
+          <a
+            className="side-cloud-link"
+            href={me.cloudUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tip="Manage billing, backups and security"
+          >
+            <span className="acct-menu-icon"><I.user /></span>
+            <span className="acct-row-name">Account &amp; billing</span>
+            <span className="acct-menu-more"><I.external /></span>
+          </a>
+        )}
         <div className="side-foot">
           <AccountRow
             person={mp && me ? me.person : null}
@@ -9049,6 +9062,7 @@ export function App() {
             admin={!!(mp && me?.admin)}
             connected={connected}
             lang={lang}
+            cloudUrl={me?.cloudUrl}
             onLanguage={changeLanguage}
             onSettings={() => openSettingsFull("general")}
             onModels={() => setAccounts(true)}
