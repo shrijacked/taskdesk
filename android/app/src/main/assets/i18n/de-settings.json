@@ -733,5 +733,6 @@
   "often blocks servers": "blockiert oft Server",
   "Static residential (ISP) proxy": "Statischer Residential-Proxy (ISP)",
   "Check and save": "Prüfen und speichern",
-  "Open {name}": "{name} öffnen"
+  "Open {name}": "{name} öffnen",
+  "Rename {name}": "{name} umbenennen"
 }
