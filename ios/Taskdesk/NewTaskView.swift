@@ -549,7 +549,7 @@ struct SettingsView: View {
                 HStack {
                     Label(tr(e.key), systemImage: e.icon)
                     Spacer()
-                    if store.brokenLogins > 0 { Text(tr("{n} need you", ["n": store.brokenLogins])).font(.caption.weight(.semibold)).foregroundStyle(.red) }
+                    if store.brokenLogins > 0 { Badge(tr("{n} need you", ["n": store.brokenLogins]), tone: .bad, size: .sm) }
                 }
             }
         case "connector-github":
@@ -560,7 +560,7 @@ struct SettingsView: View {
                 HStack {
                     Label(tr(e.key), systemImage: e.icon)
                     Spacer()
-                    if keysNeed > 0 { Text(tr("{n} need you", ["n": keysNeed])).font(.caption.weight(.semibold)).foregroundStyle(.red) }
+                    if keysNeed > 0 { Badge(tr("{n} need you", ["n": keysNeed]), tone: .bad, size: .sm) }
                 }
             }
         case "mac":
@@ -594,7 +594,7 @@ struct SettingsView: View {
                     Label(tr(e.key), systemImage: e.icon)
                     Spacer()
                     if apps.contains(where: \.warn) {
-                        Text(tr("Needs you")).font(.caption.weight(.semibold)).foregroundStyle(.red)
+                        Badge(tr("Needs you"), tone: .bad, size: .sm)
                     } else if linked > 0 {
                         Text(tr("{n} linked", ["n": linked])).font(.caption).foregroundStyle(.secondary)
                     } else if let f = facts, !f.on("assistant") {
