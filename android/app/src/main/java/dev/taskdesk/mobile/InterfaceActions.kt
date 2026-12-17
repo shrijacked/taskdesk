@@ -139,6 +139,7 @@ object InterfaceActions {
         "stack.plain",
         "stack.explain-more",
         "stack.overview",
+        "stack.back-to-open",
         "proposal.merge",
         "proposal.split",
         "proposal.brief",
